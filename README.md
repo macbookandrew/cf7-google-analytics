@@ -4,7 +4,7 @@
 - **Donate link:** https://cash.me/$AndrewRMinionDesign
 - **Requires at least:** 4.7
 - **Tested up to:** 7.1
-- **Stable tag:** 1.8.13
+- **Stable tag:** 1.8.14
 - **License:** GPL2
 - **License URI:** https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,6 +100,9 @@ Note: these instructions are provided for reference and may become out of date i
 1. Save and publish your changes.
 
 ## Changelog ##
+
+### 1.8.14 ###
+- Internal: automated coding-standards and Plugin Check runs, and release-only deploys. No functional changes.
 
 ### 1.8.13 ###
 - Security: require a nonce and the manage_options capability to dismiss admin notices.

@@ -134,7 +134,7 @@ class CF7GA_Google_Analytics {
 			add_action( 'admin_notices', array( $this, 'admin_notices_180' ) );
 			add_action(
 				'admin_enqueue_scripts',
-				function() {
+				function () {
 					wp_enqueue_script( 'admin-cf7-ga' );
 				}
 			);
@@ -146,7 +146,7 @@ class CF7GA_Google_Analytics {
 			add_action( 'admin_notices', array( $this, 'admin_notices_186' ) );
 			add_action(
 				'admin_enqueue_scripts',
-				function() {
+				function () {
 					wp_enqueue_script( 'admin-cf7-ga' );
 				}
 			);
@@ -298,7 +298,6 @@ class CF7GA_Google_Analytics {
 				'cf7_ga'
 			);
 		}
-
 	}
 
 	/**
