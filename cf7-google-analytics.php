@@ -4,7 +4,7 @@
  * Plugin URI: https://andrewrminion.com/contact-form-7-google-analytics/
  * Description: Adds Google Analytics Event Tracking to all Contact Form 7 forms.
  * Tags: contact form, contact form 7, cf7, contactform7, google analytics, ga, universal, forms, form, track, tracking, event, events, goal, goals
- * Version: 1.8.13
+ * Version: 1.8.14
  * Requires at least: 4.7
  * Author: Andrew Minion
  * Author URI: https://www.andrewrminion.com
@@ -26,7 +26,7 @@ if ( ! defined( 'CF7GA_PLUGIN_FILE' ) ) {
 	define( 'CF7GA_PLUGIN_FILE', __FILE__ );
 }
 
-define( 'CF7GA_PLUGIN_VERSION', '1.8.13' );
+define( 'CF7GA_PLUGIN_VERSION', '1.8.14' );
 
 /** Include the main class. */
 if ( ! class_exists( 'CF7GA_Google_Analytics' ) ) {
