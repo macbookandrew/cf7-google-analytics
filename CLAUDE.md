@@ -18,6 +18,13 @@ Before publishing, bump the version in all three places and keep them equal to t
 
 This applies to readme-only releases too, such as a "Tested up to" bump.
 
+After the release PR merges, publish the release: `gh release create <version> --generate-notes` (it creates the
+tag if missing), or Releases → "Draft a new release" on GitHub. Pushing a tag does not create a release.
+
+Release creation is deliberately manual. Don't automate it from a tag push: a release created by a workflow's
+`GITHUB_TOKEN` does not trigger `release: published`, so the deploy would never run. Making tag pushes deploy would
+mean triggering the deploy workflow on tags again, so any stray tag would ship to wordpress.org.
+
 ## Files to keep in sync
 - `README.md` is generated from `readme.txt` (grunt `wp_readme_to_markdown`). Change both together.
 - `readme.txt` uses CRLF line endings. Keep them.
