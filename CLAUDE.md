@@ -23,7 +23,12 @@ This applies to readme-only releases too, such as a "Tested up to" bump.
 - `readme.txt` uses CRLF line endings. Keep them.
 - `js/*.min.js` are built from `js/*.js`. Rebuild after any JS change, e.g. `terser js/admin.js -c -m -o js/admin.min.js`.
 
-## Before a release
-Run Plugin Check (wordpress.org/plugins/plugin-check) against the files that ship: the repo minus `.distignore`.
-The plugin team requires every Plugin Check issue to be resolved. The trademark and name-mismatch warnings
-about the plugin's display name are a known, deliberate exception: the name is kept for existing users.
+## Checks
+`.github/workflows/checks.yml` runs on PRs and pushes to `master`:
+- **PHPCS** with `phpcs.xml` (WordPress standards plus PHPCompatibility). Locally: `composer install`, then `composer lint`.
+  Keep `minimum_wp_version` in `phpcs.xml` equal to "Requires at least" in `readme.txt`.
+- **Plugin Check** (wordpress.org/plugins/plugin-check) on the files that ship: the repo minus `.distignore`.
+  The plugin team requires every Plugin Check issue to be resolved. The trademark and name-mismatch warnings
+  about the plugin's display name are a known, deliberate exception (ignored in CI): the name is kept for existing users.
+
+New dev-only files must be added to `.distignore`, or the deploy will publish them to wordpress.org.

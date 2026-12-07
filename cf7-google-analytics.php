@@ -30,6 +30,6 @@ define( 'CF7GA_PLUGIN_VERSION', '1.8.13' );
 
 /** Include the main class. */
 if ( ! class_exists( 'CF7GA_Google_Analytics' ) ) {
-	include_once dirname( __FILE__ ) . '/inc/class-cf7-google-analytics.php';
+	include_once __DIR__ . '/inc/class-cf7ga-google-analytics.php';
 	new CF7GA_Google_Analytics();
 }
