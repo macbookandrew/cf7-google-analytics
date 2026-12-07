@@ -6,13 +6,17 @@
  * @subpackage CF7_Google_Analytics
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Contact Form 7 Google Analytics
  *
  * @package WordPress
  * @subpackage CF7_Google_Analytics
  */
-class CF7_Google_Analytics {
+class CF7GA_Google_Analytics {
 
 	/**
 	 * Plugin version
@@ -203,6 +207,13 @@ class CF7_Google_Analytics {
 	 */
 	public function enqueue_backend_assets() {
 		wp_register_script( 'admin-cf7-ga', $this->get_plugin_dir_url() . 'js/admin.min.js', array( 'jquery' ), $this->version, true );
+		wp_localize_script(
+			'admin-cf7-ga',
+			'cf7GaAdmin',
+			array(
+				'nonce' => wp_create_nonce( 'cf7_ga_dismiss_notice' ),
+			)
+		);
 	}
 
 	/**
@@ -260,12 +271,19 @@ class CF7_Google_Analytics {
 	public function settings_api() {
 
 		// Register setting.
-		register_setting( 'cf7_ga', 'cf7_ga_send_actions' );
+		register_setting(
+			'cf7_ga',
+			'cf7_ga_send_actions',
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( $this, 'sanitize_send_actions' ),
+			)
+		);
 
 		// Add the section.
 		add_settings_section(
 			'cf7_ga',
-			__( 'Contact Form 7 to Google Analytics', 'cf7_ga' ),
+			__( 'Contact Form 7 to Google Analytics', 'cf7-google-analytics' ),
 			array( $this, 'settings_header' ),
 			'cf7_ga'
 		);
@@ -281,6 +299,33 @@ class CF7_Google_Analytics {
 			);
 		}
 
+	}
+
+	/**
+	 * Sanitize the send actions setting.
+	 *
+	 * Keeps only known action keys, each set to the string "true".
+	 *
+	 * @since 1.8.13
+	 *
+	 * @param mixed $input Submitted value.
+	 *
+	 * @return array<string, string>
+	 */
+	public function sanitize_send_actions( $input ) {
+		$sanitized = array();
+
+		if ( ! is_array( $input ) ) {
+			return $sanitized;
+		}
+
+		foreach ( array_keys( $this->actions ) as $action ) {
+			if ( isset( $input[ $action ] ) && 'true' === $input[ $action ] ) {
+				$sanitized[ $action ] = 'true';
+			}
+		}
+
+		return $sanitized;
 	}
 
 	/**
@@ -411,6 +456,9 @@ class CF7_Google_Analytics {
 	 * @since 1.8.0
 	 */
 	public function admin_notices_180() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 		?>
 		<div class="notice notice-info cf7-ga-notice is-dismissible" data-version="180">
 			<h2>Contact Form 7 to Google Analytics Update</h2>
@@ -425,7 +473,7 @@ class CF7_Google_Analytics {
 	 * @since 1.8.0
 	 */
 	public function cf7_ga_dismiss_notice_180() {
-		update_option( 'cf7-ga-180-notice-dismissed', 1, false );
+		$this->dismiss_notice( '180' );
 	}
 
 	/**
@@ -434,6 +482,9 @@ class CF7_Google_Analytics {
 	 * @since 1.8.6
 	 */
 	public function admin_notices_186() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 		?>
 		<div class="notice notice-info cf7-ga-notice is-dismissible" data-version="186">
 			<h2>Contact Form 7 to Google Analytics Important Change</h2>
@@ -457,7 +508,27 @@ class CF7_Google_Analytics {
 	 * @since 1.8.6
 	 */
 	public function cf7_ga_dismiss_notice_186() {
-		update_option( 'cf7-ga-186-notice-dismissed', 1, false );
+		$this->dismiss_notice( '186' );
 	}
 
+	/**
+	 * Verify the request and store the dismissal for a notice.
+	 *
+	 * @since 1.8.13
+	 *
+	 * @param string $version Notice version, e.g. "180".
+	 *
+	 * @return void
+	 */
+	private function dismiss_notice( $version ) {
+		check_ajax_referer( 'cf7_ga_dismiss_notice', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		update_option( 'cf7-ga-' . $version . '-notice-dismissed', 1, false );
+
+		wp_send_json_success();
+	}
 }

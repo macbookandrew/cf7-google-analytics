@@ -2,7 +2,7 @@
  * CF7 Google Analytics admin functions.
  */
 
-/* global ajaxurl, jQuery */
+/* global ajaxurl, cf7GaAdmin, jQuery */
 
 'use strict';
 
@@ -15,8 +15,10 @@
 
 			$.ajax({
 				url: ajaxurl,
+				type: 'POST',
 				data: {
-					action: 'cf7_ga_dismiss_notice_' + version
+					action: 'cf7_ga_dismiss_notice_' + version,
+					nonce: cf7GaAdmin.nonce
 				}
 			});
 
