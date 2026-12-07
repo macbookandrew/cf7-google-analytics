@@ -2,16 +2,17 @@
 - **Contributors:** [macbookandrew](https://profiles.wordpress.org/macbookandrew)
 - **Tags:** contact form 7, google analytics, analytics
 - **Donate link:** https://cash.me/$AndrewRMinionDesign
-- **Requires at least:** 4.3
-- **Tested up to:** 6.8.3
-- **Stable tag:** 1.8.12
+- **Requires at least:** 4.7
+- **Tested up to:** 7.1
+- **Stable tag:** 1.8.13
 - **License:** GPL2
+- **License URI:** https://www.gnu.org/licenses/gpl-2.0.html
 
 Adds Google Analytics Event Tracking to all Contact Form 7 forms.
 
+## Description ##
 **Note**: once you are using Google Analytics v4, this plugin may no longer be necessary. See [Enhanced event measurement documentation](https://support.google.com/analytics/answer/9216061) for information on how to enable event measurement in Google Analytics v4.
 
-## Description ##
 Adds Google Analytics Event Tracking to all Contact Form 7 forms sitewide, using “Contact Form” as the Event Category, the Contact Form 7 event as the Event Action, and the form name as the Event Label.
 
 Supports the most popular Google Analytics plugins, including the following:
@@ -99,6 +100,12 @@ Note: these instructions are provided for reference and may become out of date i
 1. Save and publish your changes.
 
 ## Changelog ##
+
+### 1.8.13 ###
+- Security: require a nonce and the manage_options capability to dismiss admin notices.
+- Sanitize the event settings on save.
+- Require WordPress 4.7 or later.
+- Update tested-up-to version.
 
 ### 1.8.12 ###
 - Update tested-up-to version.
